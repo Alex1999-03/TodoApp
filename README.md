@@ -1,38 +1,38 @@
 # TodoApp
 
-[English](README.en.md) | [Español](README.md)
+[English](README.md) | [Español](README.es.md)
 
-## Descripcion
+## Description
 
-TodoApp es una aplicacion web para gestionar tareas personales. Permite a los usuarios registrarse e iniciar sesion, crear tareas, consultar su listado con paginacion, editar su estado o contenido y eliminarlas. Las operaciones estan protegidas mediante autenticacion y los datos se almacenan por usuario.
+TodoApp is a web application for managing personal tasks. Users can register and sign in, create tasks, browse a paginated task list, edit task details or completion status, and delete tasks. The application requires authentication for task management and stores tasks per user.
 
-## Stack tecnologico
+## Technology stack
 
 - **Backend:** ASP.NET Core MVC 9
-- **Lenguaje:** C#
-- **Base de datos:** PostgreSQL
-- **Acceso a datos:** Entity Framework Core 9 con Npgsql
-- **Autenticacion:** ASP.NET Core Identity
-- **Validacion y resultados:** FluentValidation y FluentResults
-- **Frontend:** Razor Views, JavaScript, Bootstrap y jQuery
-- **Contenedores:** Docker y Docker Compose
+- **Language:** C#
+- **Database:** PostgreSQL
+- **Data access:** Entity Framework Core 9 with Npgsql
+- **Authentication:** ASP.NET Core Identity
+- **Validation and result handling:** FluentValidation and FluentResults
+- **Frontend:** Razor Views, JavaScript, Bootstrap, and jQuery
+- **Containers:** Docker and Docker Compose
 
-## Requisitos
+## Requirements
 
 - .NET 9 SDK
-- Docker Desktop (opcional, para ejecutar la aplicacion y PostgreSQL con Compose)
+- Docker Desktop (optional, to run the application and PostgreSQL with Compose)
 
-## Ejecucion local
+## Run locally
 
-Desde la raiz del repositorio:
+From the repository root:
 
 ```bash
 docker compose up --build
 ```
 
-La aplicacion queda publicada por defecto en `http://localhost:8082` y PostgreSQL en `localhost:5433`.
+By default, the application is available at `http://localhost:8082` and PostgreSQL at `localhost:5433`.
 
-Para ejecutar solamente el proyecto web:
+To run only the web project:
 
 ```bash
 dotnet run --project TodoApp.Web/TodoApp.Web.csproj
