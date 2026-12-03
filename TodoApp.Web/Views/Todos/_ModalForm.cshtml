@@ -1,0 +1,41 @@
+﻿@model TodoDTO
+
+@{
+    Layout = null;
+    bool isEditable = Model.Id > 0;
+}
+
+<div class="modal-header">
+    <h5 class="modal-title">@(isEditable ? "Edit To-Do" : "Add To-Do")</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+
+<form id="todoForm" asp-controller="Todos" asp-action="@(isEditable ? "Edit" : "Add")" method="post">
+    
+    <div class="modal-body">
+        @if (isEditable)
+        {
+            <input asp-for="Id" type="hidden" />
+        }
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+        @if(isEditable)
+        {
+            <div class="mb-3 form-check form-switch">
+                <input asp-for="IsCompleted" class="form-check-input" />
+                <label asp-for="IsCompleted" class="form-check-label">Is it completed?</label>
+            </div>
+        }
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i class="bi bi-x-lg"></i> Close</button>
+        <button type="submit" class="btn btn-primary"><i class="bi bi-floppy"></i> Save</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

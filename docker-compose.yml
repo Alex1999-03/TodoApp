@@ -1,0 +1,33 @@
+services:
+  todoapp.web:
+    image: ${DOCKER_REGISTRY-}todoappweb
+    build:
+      context: .
+      dockerfile: TodoApp.Web/Dockerfile
+    ports:
+      - "127.0.0.1:${WEB_HOST_PORT:-8082}:8080"
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=todoapp.database;Port=5432;Database=todoapp_db;Username=postgres;Password=postgres"
+    depends_on:
+      todoapp.database:
+        condition: service_healthy
+
+  todoapp.database:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: postgres 
+      POSTGRES_PASSWORD: postgres 
+      POSTGRES_DB: todoapp_db
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d todoapp_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5433}:5432"
+    volumes:
+      - todoapp-database:/var/lib/postgresql
+
+volumes:
+    todoapp-database:

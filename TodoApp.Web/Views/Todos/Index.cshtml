@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "To-Do List";
+}
+
+<button type="button" class="btn btn-primary" id="addButton">
+    <i class="bi bi-plus-circle"></i> Add
+</button>
+
+
+<div class="modal fade" id="modal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" id="modalContent">
+        </div>
+    </div>
+</div>
+
+<partial name="_DeleteForm" />
+
+<div id="tableContainer"
+     aria-live="polite"
+     data-load-form-url="@Url.Action("LoadForm", "Todos")"
+     data-get-todos-url="@Url.Action("Get", "Todos")">
+</div>
+
+@section Scripts {
+    <script src="~/js/todos.js" asp-append-version="true"></script>
+}
